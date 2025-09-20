@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Models\Job; 
+use App\Models\Job;
 
 Route::get('/', function () {
     return view('home');
@@ -9,12 +9,12 @@ Route::get('/', function () {
 
 Route::get('/jobs', function () {
     return view('jobs', [
-        'jobs' => Job::all() // Fetch all jobs from the model
+        'jobs' => Job::with('employer')->get()
     ]);
 });
 
 Route::get('/jobs/{id}', function ($id) {
     return view('job', [
-        'job' => Job::find($id) // Fetch a single job by ID
+        'job' => Job::with('employer')->findOrFail($id)
     ]);
 });
