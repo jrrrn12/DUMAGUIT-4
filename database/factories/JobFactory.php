@@ -1,5 +1,6 @@
 <?php
 
+
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -13,8 +14,7 @@ class JobFactory extends Factory
      *
      * @var string
      */
-    protected $model = Job::class;
-
+    protected $model = \App\Models\Job::class;
     /**
      * Define the model's default state.
      *

@@ -1,15 +1,24 @@
 <x-layout>
     <x-slot:heading>
-        Jobs Page
+        Job Listings
     </x-slot:heading>
 
-    <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-        @foreach ($jobs as $job)
-            <a href="/jobs/{{ $job->id }}" class="block bg-white shadow-md rounded-lg p-6 hover:shadow-xl transition">
-                <h2 class="text-xl font-bold text-blue-700">{{ $job->title }}</h2>
-                <p class="mt-2 text-gray-700">Pays {{ $job->salary }} per year</p>
-                <p class="mt-1 text-gray-500 text-sm">Employer: {{ $job->employer->name }}</p>
-            </a>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @foreach($jobs as $job)
+        <div class="border border-gray-300 rounded-lg p-4 bg-white shadow">
+            <div class="font-bold text-blue-600">{{ $job->employer->name }}</div>
+            <div class="mt-2">
+                <strong>{{ $job->title }}</strong> — {{ $job->salary }}
+            </div>
+            <div class="mt-2">
+                @foreach($job->tags as $tag)
+                <span class="bg-gray-200 text-gray-700 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded-full">{{ $tag->name }}</span>
+                @endforeach
+            </div>
+            <div class="mt-4">
+                <a href="/jobs/{{ $job->id }}" class="text-blue-500 hover:underline">View Details</a>
+            </div>
+        </div>
         @endforeach
     </div>
 </x-layout>

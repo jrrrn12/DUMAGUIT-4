@@ -9,12 +9,12 @@ Route::get('/', function () {
 
 Route::get('/jobs', function () {
     return view('jobs', [
-        'jobs' => Job::with('employer')->get()
+        'jobs' => Job::with(['employer', 'tags'])->get()
     ]);
 });
 
 Route::get('/jobs/{id}', function ($id) {
     return view('job', [
-        'job' => Job::with('employer')->findOrFail($id)
+        'job' => Job::with(['employer', 'tags'])->findOrFail($id)
     ]);
 });
